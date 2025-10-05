@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoScan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Delhi-NCR Pollution Monitor - Citizen Portal</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="active">Citizen Portal</a>
+                <a href="municipality.html">Municipality Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <div class="aqi-display">
+                <div class="aqi-card">
+                    <h2>Current AQI</h2>
+                    <div id="aqiValue" class="aqi-value">Loading...</div>
+                    <div id="aqiCategory" class="aqi-category"></div>
+                    <div id="lastUpdated" class="last-updated"></div>
+                </div>
+                <div id="healthAlert" class="health-alert">
+                    <h3>Health Advisory</h3>
+                    <p id="healthMessage">Loading health recommendations...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section class="section">
+            <h2>AQI Trend - Last 7 Days</h2>
+            <div class="chart-container">
+                <canvas id="aqiTrendChart"></canvas>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Pollution Source Contribution</h2>
+            <div class="chart-container chart-small">
+                <canvas id="sourceChart"></canvas>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Pollution Hotspots Map</h2>
+            <div id="map" class="map-container"></div>
+        </section>
+
+        <section class="section">
+            <h2>Safe Route Suggestions</h2>
+            <div class="route-suggestions">
+                <div id="routeList" class="route-list"></div>
+            </div>
+        </section>
+
+        <section class="section report-section">
+            <h2>Report Pollution Incident</h2>
+            <div class="eco-points-display">
+                <span class="points-label">Your Eco Action Points:</span>
+                <span id="userPoints" class="points-value">0</span>
+            </div>
+            <form id="reportForm" class="report-form">
+                <div class="form-group">
+                    <label for="reporterName">Your Name *</label>
+                    <input type="text" id="reporterName" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">Location *</label>
+                    <input type="text" id="location" placeholder="e.g., Connaught Place, Delhi" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Incident Type *</label>
+                    <select id="category" required>
+                        <option value="">Select Type</option>
+                        <option value="burning">Waste Burning</option>
+                        <option value="construction">Construction Dust</option>
+                        <option value="traffic">Traffic Congestion</option>
+                        <option value="industrial">Industrial Emissions</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="photoLink">Photo Link (Optional)</label>
+                    <input type="url" id="photoLink" placeholder="https://example.com/photo.jpg">
+                </div>
+                <button type="submit" class="btn-primary">Submit Report (+10 Points)</button>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Delhi-NCR Air Quality Monitor. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+
+    <script type="module" src="/citizen.js"></script>
+</body>
+</html>

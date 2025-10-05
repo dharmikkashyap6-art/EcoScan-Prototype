@@ -1,5 +1,10 @@
 let allReports = [];
 let filteredReports = [];
+fetch("config.json")
+.then(res => res.json())
+.then(data => {
+    console.log(data);
+});
 
 function loadReports() {
     allReports = JSON.parse(localStorage.getItem('pollutionReports') || '[]');

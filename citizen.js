@@ -227,3 +227,4 @@ initMap();
 loadSafeRoutes();
 
 setInterval(fetchCurrentAQI, 300000);
+
